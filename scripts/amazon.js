@@ -1,4 +1,5 @@
-import {cart} from "../data/cart.js"
+import {cart} from "../data/cart.js";
+import { products } from "../data/products.js";
 let html='';
 products.forEach((product)=>{
      html=html+`
@@ -54,6 +55,7 @@ products.forEach((product)=>{
 
  document.querySelector(".products-grid").innerHTML=html;
 let addid;
+
 document.querySelectorAll(".js-add-cartbut").forEach(
  (button)=>{
     button.addEventListener("click",()=>{
@@ -61,7 +63,7 @@ document.querySelectorAll(".js-add-cartbut").forEach(
         clearTimeout(addid);
         
         let productId=button.dataset.productId;
-        let quan=document.querySelector(`.js-quantity-selector-${productId}`).value;
+        const quan=Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
         document.querySelector(`.js-addedtocart-${productId}`).classList.add("temp-added");
         addpictime();
 
@@ -82,11 +84,11 @@ document.querySelectorAll(".js-add-cartbut").forEach(
 
         });
         if(matchedItem){
-            matchedItem.Quantity+=Number(quan);
+            matchedItem.Quantity+=quan;
         }
         else{
             cart.push({
-                Id:productId,Quantity:1
+                Id:productId,Quantity:quan
             });
         }
         cart.forEach((p)=>{
