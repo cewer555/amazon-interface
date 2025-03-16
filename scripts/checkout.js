@@ -1,5 +1,7 @@
 import {cart} from "../data/cart.js";
 import {products} from "../data/products.js";
+import { formatCurrency} from "./utils/money.js";
+
 let html='';
 cart.forEach((cartitem)=>{
     let matchingproduct;
@@ -23,7 +25,7 @@ cart.forEach((cartitem)=>{
                   ${matchingproduct.name}
                 </div>
                 <div class="product-price">
-                  $ ${matchingproduct.priceCents/100}
+                  $ ${formatCurrency(matchingproduct.priceCents)}
                 </div>
                 <div class="product-quantity">
                   <span>
@@ -45,7 +47,7 @@ cart.forEach((cartitem)=>{
                 <div class="delivery-option">
                   <input type="radio" checked
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="delivery-option-${cartitem.productId}">
                   <div>
                     <div class="delivery-option-date">
                       Tuesday, June 21
@@ -58,7 +60,7 @@ cart.forEach((cartitem)=>{
                 <div class="delivery-option">
                   <input type="radio"
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="delivery-option-${cartitem.productId}">
                   <div>
                     <div class="delivery-option-date">
                       Wednesday, June 15
@@ -71,7 +73,7 @@ cart.forEach((cartitem)=>{
                 <div class="delivery-option">
                   <input type="radio"
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="delivery-option-${cartitem.productId}">
                   <div>
                     <div class="delivery-option-date">
                       Monday, June 13
