@@ -1,4 +1,4 @@
-import {cart} from "../data/cart.js";
+import {cart, addtocart} from "../data/cart.js";
 import { products } from "../data/products.js";
 let html='';
 products.forEach((product)=>{
@@ -56,6 +56,15 @@ products.forEach((product)=>{
  document.querySelector(".products-grid").innerHTML=html;
 let addid;
 
+
+function updatecartquantity(){
+    let total=0;
+        cart.forEach((p)=>{
+            total+=p.Quantity;
+        });
+        document.querySelector(".cart-quantity").innerHTML=total;
+        console.log(cart);
+}
 document.querySelectorAll(".js-add-cartbut").forEach(
  (button)=>{
     button.addEventListener("click",()=>{
@@ -74,28 +83,9 @@ document.querySelectorAll(".js-add-cartbut").forEach(
         },2000);
         
     };
-        let matchedItem;
-        let total=0;
-        cart.forEach((item)=>{
-            if(item.Id===productId){
-                matchedItem=item;
-            }
-
-
-        });
-        if(matchedItem){
-            matchedItem.Quantity+=quan;
-        }
-        else{
-            cart.push({
-                Id:productId,Quantity:quan
-            });
-        }
-        cart.forEach((p)=>{
-            total+=p.Quantity;
-        });
-        document.querySelector(".cart-quantity").innerHTML=total;
-        console.log(cart);
+        addtocart(productId,quan);
+        updatecartquantity();
+        
 
 });
 }   
