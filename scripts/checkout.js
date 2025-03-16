@@ -1,6 +1,7 @@
-import {cart} from "../data/cart.js";
+import {cart,removefromcart} from "../data/cart.js";
 import {products} from "../data/products.js";
 import { formatCurrency} from "./utils/money.js";
+
 
 let html='';
 cart.forEach((cartitem)=>{
@@ -11,7 +12,7 @@ cart.forEach((cartitem)=>{
         }
     })
     html+=`
-    <div class="cart-item-container">
+    <div class="cart-item-container js-productsum-${cartitem.productId}">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
             </div>
@@ -34,7 +35,7 @@ cart.forEach((cartitem)=>{
                   <span class="update-quantity-link link-primary">
                     Update
                   </span>
-                  <span class="delete-quantity-link link-primary">
+                  <span class="delete-quantity-link link-primary js-delete" data-product-id="${cartitem.productId}">
                     Delete
                   </span>
                 </div>
@@ -91,4 +92,14 @@ cart.forEach((cartitem)=>{
 });
 
 document.querySelector(".order-summary").innerHTML=html;
+document.querySelectorAll(".js-delete").forEach((link)=>
+
+{
+link.addEventListener("click",()=>
+{
+    const productId=link.dataset.productId;
+    removefromcart(productId);
+    document.querySelector(`.js-productsum-${productId}`).remove();
+})
+})
 
