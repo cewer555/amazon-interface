@@ -1,4 +1,4 @@
-
+import {cart} from "../data/cart.js"
 let html='';
 products.forEach((product)=>{
      html=html+`
@@ -41,7 +41,7 @@ products.forEach((product)=>{
 
                 <div class="product-spacer"></div>
 
-                <div class="added-to-cart">
+                <div class="added-to-cart js-addedtocart-${product.id}">
                     <img src="images/icons/checkmark.png">
                     Added
                 </div>
@@ -53,31 +53,25 @@ products.forEach((product)=>{
 });
 
  document.querySelector(".products-grid").innerHTML=html;
-// var q=1;
-// document.querySelectorAll('select').forEach(
-//     (val)=>{
-//             val.addEventListener("click",()=>
-//             {
-//                 q=Number(val.value);
-//                  console.log(q);
-//                  selec.removeEventListenerAll("click",)
-                 
-//             });
-        // val.addEventListener(
-        //     "click",()=>{
-                
-        //         console.log(Number(val.value));
-        //     }
-        // )
-//     }
-// );
-
+let addid;
 document.querySelectorAll(".js-add-cartbut").forEach(
  (button)=>{
     button.addEventListener("click",()=>{
         
+        clearTimeout(addid);
+        
         let productId=button.dataset.productId;
         let quan=document.querySelector(`.js-quantity-selector-${productId}`).value;
+        document.querySelector(`.js-addedtocart-${productId}`).classList.add("temp-added");
+        addpictime();
+
+        function addpictime(){
+        addid= setTimeout(
+            ()=>{
+            document.querySelector(`.js-addedtocart-${productId}`).classList.remove("temp-added");
+        },2000);
+        
+    };
         let matchedItem;
         let total=0;
         cart.forEach((item)=>{
