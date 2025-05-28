@@ -1,7 +1,8 @@
-import {cart, addtocart} from "../data/cart.js";
+import {cart, addtocart,storecart} from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 let html='';
+
 products.forEach((product)=>{
      html=html+`
             <div class="product-container">
@@ -23,7 +24,7 @@ products.forEach((product)=>{
                 </div>
 
                 <div class="product-price">
-                    $${formatCurrency(product.priceCents/100)}
+                    $${formatCurrency(product.priceCents)}
                 </div>
 
                 <div class="product-quantity-container">
@@ -65,6 +66,8 @@ function updatecartquantity(){
         });
         document.querySelector(".cart-quantity").innerHTML=total;
         console.log(cart);
+        localStorage.setItem('cartquan',JSON.stringify(total));
+        
 }
 document.querySelectorAll(".js-add-cartbut").forEach(
  (button)=>{
