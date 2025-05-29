@@ -209,3 +209,20 @@
   margin-top: 11px;
   margin-bottom: 15px;
 }
+.is-editing-quantity .js-update,.is-editing-quantity .js-quantity{
+  display:none;
+}
+.quantity-input{
+  display:none;
+  width:30px;
+
+}
+ .save-quantity-link{
+ display:none; 
+}
+
+.is-editing-quantity .quantity-input,.is-editing-quantity .save-quantity-link{
+  display:initial;
+}
+
+

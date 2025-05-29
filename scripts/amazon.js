@@ -1,7 +1,26 @@
-import {cart, addtocart,storecart} from "../data/cart.js";
+import {cart} from "../data/cart.js";
 import { products } from "../data/products.js";
+import {car1,car2,Rcar1} from "../data/car.js";
+
 import { formatCurrency } from "./utils/money.js";
 let html='';
+// console.log(car1);
+// car1.displayInfo();
+// car1.go();
+// car1.go();
+// car1.go();
+// car1.break();
+// car1.break();
+// car1.break();
+// car1.break();
+// car1.openTrunk();
+
+// car1.closeTrunk();
+Rcar1.displayInfo();
+
+Rcar1.go();
+Rcar1.displayInfo();
+
 
 products.forEach((product)=>{
      html=html+`
@@ -48,34 +67,44 @@ products.forEach((product)=>{
                     <img src="images/icons/checkmark.png">
                     Added
                 </div>
-
+                ${product.extraInfoHTML()}
+            
                 <button class="add-to-cart-button button-primary js-add-cartbut" data-product-id="${product.id}">
                     Add to Cart
                 </button>
+                
                 </div>`;
 });
 
  document.querySelector(".products-grid").innerHTML=html;
-let addid;
 
+document.querySelector(".js-cart-quan").innerHTML=updatecartquantity();
 
-function updatecartquantity(){
-    let total=0;
-        cart.forEach((p)=>{
+export function updatecartquantity(){
+     let total=0;
+        cart.carti.forEach((p)=>{
             total+=p.Quantity;
         });
         document.querySelector(".cart-quantity").innerHTML=total;
-        console.log(cart);
-        localStorage.setItem('cartquan',JSON.stringify(total));
+        return total;
+        
+        
         
 }
+let addid;
+let checker;
 document.querySelectorAll(".js-add-cartbut").forEach(
  (button)=>{
+    
     button.addEventListener("click",()=>{
+       
         
-        clearTimeout(addid);
         
         let productId=button.dataset.productId;
+        if (productId===checker)
+        clearTimeout(addid);
+        
+        
         const quan=Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
         document.querySelector(`.js-addedtocart-${productId}`).classList.add("temp-added");
         addpictime();
@@ -85,9 +114,11 @@ document.querySelectorAll(".js-add-cartbut").forEach(
             ()=>{
             document.querySelector(`.js-addedtocart-${productId}`).classList.remove("temp-added");
         },2000);
+        checker=productId;
         
     };
-        addtocart(productId,quan);
+        cart.addtocart(productId,quan);
+        console.log(quan);
         updatecartquantity();
         
 

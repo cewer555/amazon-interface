@@ -1,28 +1,37 @@
-export let cart;
-let tottalItems=0;
-loadfromstorage();
-export function loadfromstorage(){
-    cart=JSON.parse(localStorage.getItem('cart'));
+class Cart{
+carti=undefined;
+localStoragekey;
+constructor(localStoragekey)
+{
+    this.localStoragekey=localStoragekey;
+    this.loadfromstorage();
+    
+
+}
+
+loadfromstorage(){
+    this.carti=JSON.parse(localStorage.getItem(this.localStoragekey));
+    
 
 
 
-if (!cart){
-    cart=[{
+if (!this.carti){
+    this.carti=[{
         productId:"e43638ce-6aa0-4b85-b27f-e1d07eb678c6",Quantity:1,deloptid:'1'},
-        // {productId:"15b6fc6f-327a-4ec4-896f-486349e85a3d",Quantity:1,deloptid:'2'}
+        {productId:"15b6fc6f-327a-4ec4-896f-486349e85a3d",Quantity:1,deloptid:'2'}
     ];
 
 }
 }
-export function storecart(){
-    localStorage.setItem('cart',JSON.stringify(cart));
+storecart(){
+    localStorage.setItem(this.localStoragekey,JSON.stringify(this.carti));
     
 }
 
-export function addtocart(productId,quan){
+addtocart(productId,quan){
     let matchedItem;
         
-        cart.forEach((cartitem)=>{
+        this.carti.forEach((cartitem)=>{
             if(cartitem.productId===productId){
                 matchedItem=cartitem;
             }
@@ -34,51 +43,52 @@ export function addtocart(productId,quan){
 
         }
         else{
-            cart.push({
+            this.carti.push({
                 productId:productId,Quantity:quan,
                 deloptid:'4'
                 
             });
         }
-        storecart();
+        this.storecart();
         
 }
-export function removefromcart(id){
+removefromcart(id){
     let updateCart=[];
-     updateCart=cart.filter((cartitem)=>{
+     updateCart=this.carti.filter((cartitem)=>{
         if(cartitem.productId!=id){
             return true;
         }
         
 
     });
-    cart=updateCart;
-    storecart();
+    this.carti=updateCart;
+   this.storecart();
     
 }
 
-export function updateQuantity(productid,newquantity){
-    cart.forEach((product)=>{
+updateQuantity(productid,newquantity){
+    this.carti.forEach((product)=>{
         if(product.productId===productid){
             product.Quantity=newquantity;
             
         }
         
     })
-    storecart();
+    this.storecart();
 }
-export function updateoption(pid,option){
-    cart.forEach((product)=>{
+updateoption(pid,option){
+    this.carti.forEach((product)=>{
         if(product.productId===pid){
             product.deloptid=option;
             
         }
        
     })
-    storecart();
+    this.storecart();
 }
-export function totalQuantity(){
-    cart.forEach((cartitem)=>{
+totalQuantity(){
+    let tottalItems=0;
+    this.carti.forEach((cartitem)=>{
         tottalItems=tottalItems+cartitem.Quantity;
 
     });
@@ -89,17 +99,16 @@ export function totalQuantity(){
 
 }
 
-// function priceof(pid){
-//     products.forEach((p)=>
-//     {
-//         if(p.id===pid){
-//            return p.priceCents;
-//         }
-//     });
-// }
-cart.forEach((ca)=>{
-console.log(ca);
-});
 
-export default updateQuantity;
+}
+export const cart=new Cart('cart');
+console.log(cart.carti);
 
+
+
+const obj={
+    b:2,
+    bb(){
+        console.log(this);
+    }
+}
