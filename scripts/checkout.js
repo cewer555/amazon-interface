@@ -1,14 +1,25 @@
 import {cart} from "../data/cart.js";
 // import updateQuantity from "../data/cart.js";
-import {products} from "../data/products.js";
+import {loadProducts, products} from "../data/products.js";
 // import { updatecartquantity } from "./amazon.js";
 import {formatCurrency} from "./utils/money.js";
 import{hello} from "https://unpkg.com/supersimpledev@1.0.1/hello.esm.js";
 import deliveroptions from "../data/deliveryoptions.js";
 import "../data/backend_practice.js";
 // import { updateoption,totalQuantity } from "../data/cart.js";
-console.log("gi");
-let hh;
+new Promise((resolve)=>{
+  loadProducts(()=>{
+    resolve("valueresolve");
+  });
+}).then((value)=>{
+  
+  console.log(value);
+  renderCheckOut();
+});
+
+function renderCheckOut()
+{
+  let hh;
 hello();
 
 const today=dayjs();
@@ -319,3 +330,5 @@ cart.carti.forEach((c)=>{
 
 
 // console.log(updatecartquantity())
+
+}

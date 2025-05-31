@@ -1,6 +1,6 @@
 import {cart} from "../data/cart.js";
-import { products } from "../data/products.js";
-import {car1,car2,Rcar1} from "../data/car.js";
+import { products,loadProducts } from "../data/products.js";
+
 
 import { formatCurrency } from "./utils/money.js";
 let html='';
@@ -16,12 +16,17 @@ let html='';
 // car1.openTrunk();
 
 // car1.closeTrunk();
-Rcar1.displayInfo();
 
-Rcar1.go();
-Rcar1.displayInfo();
-
-
+new Promise((resolve)=>{
+  loadProducts(()=>{
+    resolve();
+  });
+}).then(()=>{
+  
+     renderProducts();
+  
+});
+function renderProducts(){
 products.forEach((product)=>{
      html=html+`
             <div class="product-container">
@@ -80,7 +85,7 @@ products.forEach((product)=>{
 
 document.querySelector(".js-cart-quan").innerHTML=updatecartquantity();
 
-export function updatecartquantity(){
+function updatecartquantity(){
      let total=0;
         cart.carti.forEach((p)=>{
             total+=p.Quantity;
@@ -125,3 +130,4 @@ document.querySelectorAll(".js-add-cartbut").forEach(
 });
 }   
 );
+}
